@@ -1,0 +1,546 @@
+/* =====================
+   Global Reset & Fonts
+===================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #ece8e8;
+    color: #333;
+    cursor: url('pics/hand2.png') 32 32, auto;
+}
+
+body.dark-mode {
+    background-color: #2b2727;
+    color: #e0e0e0;
+}
+
+/* =====================
+   Headings
+===================== */
+h1 {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: bold;
+}
+
+h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #f39c12;
+    font-size: 4em;
+}
+
+.content h2 {
+    margin-bottom: 1rem;
+}
+
+h3 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #f39c12;
+    font-size: 4em; 
+}
+
+/* =====================
+   Loading Screen
+===================== */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-content {
+    text-align: center;
+}
+
+.logo {
+    width: 300px;
+    height: auto;
+    animation: logo-animation 1s ease-in-out infinite;
+}
+
+@keyframes logo-animation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* =====================
+   Header & Navigation
+===================== */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    color: rgb(7, 7, 7);
+    background-size: cover;
+    background-position: center;
+    height: 25vh;
+    background-repeat: no-repeat;
+    box-sizing: border-box;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-family: 'Bodoni Moda', serif;
+    font-weight: bold;
+    font-size: 4em;
+    margin: 0;
+    color: rgb(7, 7, 7);
+}
+
+header .logo-container {
+    display: flex;
+    align-items: center;
+}
+
+header .logo {
+    width: 200px;
+    height: auto;
+    margin-right: 100px;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 10px;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: rgb(10, 10, 10);
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.2em;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: #f1c40f;
+}
+
+body.dark-mode header {
+    background-color: #f3efef;
+}
+
+body.dark-mode nav ul li a {
+    color: #e0e0e0;
+}
+
+body.dark-mode nav ul li a:hover {
+    color: #f1c40f;
+}
+
+/* =====================
+   Hero Section
+===================== */
+.hero h2 {
+    font-size: 2.5em;
+    font-weight: normal;
+    z-index: 1;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    color: #0a0a0a;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 0;
+}
+
+/* =====================
+   Sections
+===================== */
+section {
+    padding: 40px 20px;
+    margin: 20px 0;
+}
+
+section h2 {
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-size: 2em;
+}
+
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul li {
+    display: flex;
+    align-items: center;
+    margin: 15px 0;
+}
+
+ul li img {
+    width: 50px;
+    margin-right: 15px;
+}
+
+/* =====================
+   Flip Cards
+===================== */
+.flip-card {
+    perspective: 1000px;
+    height: 200px;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.8s;
+    transform-style: preserve-3d;
+}
+
+.flip-card:hover .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 10px;
+    padding: 20px;
+    font-size: 1.1rem;
+}
+
+.flip-card-front {
+    font-weight: bold;
+}
+
+.flip-card-back {
+    transform: rotateY(180deg);
+    background-color: #f8f9fa;
+}
+
+.flip-card-front.custom-color h4 {
+    color: var(--flip-card-front-text-color, white);
+}
+
+.flip-card-back p {
+    color: var(--flip-card-back-text-color, #555);
+}
+
+body.dark-mode .flip-card-front.custom-color h4 {
+    color: var(--flip-card-front-text-color-dark, #f39c12);
+}
+
+body.dark-mode .flip-card-back p {
+    color: var(--flip-card-back-text-color-dark, #f39c12);
+}
+
+/* =====================
+   Cards
+===================== */
+.card {
+    border: none;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-img-top {
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: #f39c12;
+}
+
+.card-text {
+    font-size: 1rem;
+    color: #555;
+}
+
+body.dark-mode .card {
+    background-color: #333;
+    border: 1px solid #444;
+    color: #e0e0e0;
+}
+
+body.dark-mode .card-title {
+    color: #f1c40f;
+}
+
+/* =====================
+   Team Section & Video
+===================== */
+.team {
+    padding: 40px;
+    background-color: transparent;
+    text-align: center;
+    position: relative;
+    height: 90vh;
+}
+
+.background-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.play-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0,0,0,0.5);
+    color: white;
+    font-size: 16px;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    z-index: 10;
+}
+
+.play-button:hover {
+    background-color: rgba(0,0,0,0.7);
+}
+
+.team::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    z-index: 0;
+}
+
+.team h2 {
+    font-size: 2.5em;
+    margin-bottom: 30px;
+    font-weight: normal;
+    color: white;
+    position: relative;
+}
+
+.team-image, .team-photo {
+    position: relative;
+    width: 80%;
+    margin: 0 auto;
+    border-radius: 8px;
+    max-height: 500px;
+}
+
+/* =====================
+   Testimonials
+===================== */
+.testimonials {
+    background-color: #fff;
+    padding: 2rem 1rem;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgb(0 0 0 / 0.1);
+    margin-bottom: 3rem;
+}
+
+.testimonial-card {
+    background: #f0f0f0;
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 0 8px rgb(0 0 0 / 0.05);
+}
+
+.testimonial-card p {
+    font-style: italic;
+    margin-bottom: 1rem;
+    color: #000;
+    font-size: 1.5rem;
+}
+
+/* =====================
+   Notification & Overlay
+===================== */
+.notification-box {
+    background-color: #6ab805;
+    color: white;
+    padding: 10px;
+    border-radius: 30px;
+    width: 40%;
+    max-width: 500px;
+    position: absolute;
+    top: 5%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1000;
+}
+
+.overlay-blocker {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.4);
+    z-index: 999;
+    display: none;
+}
+
+.notification-content h2 {
+    font-size: 24px;
+    font-weight: bold;
+    margin: 0;
+}
+
+.notification-content p {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    color: black;
+    font-size: 70px;
+    font-weight: bold;
+    cursor: pointer;
+    position: absolute;
+    top: 1px;
+    right: 30px;
+    transition: 0.3s;
+}
+
+.close-btn:hover {
+    color: #ff5555;
+}
+
+body.dark-mode .notification-box {
+    background-color: #17a2b8;
+}
+
+/* =====================
+   Date & Time Display
+===================== */
+#time-container, .date-time-display {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    font-family: Arial, sans-serif;
+    color: white;
+    font-size: 1.2em;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: rgba(0,0,0,0.7);
+}
+
+#time, #date {
+    margin: 5px 0;
+}
+
+body.dark-mode .date-time-display {
+    background-color: rgba(8,8,8,0.7);
+}
+
+/* =====================
+   Full-width Images & Links
+===================== */
+.image-link, .full-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-bottom: 10px;
+    border-radius: 8px;
+}
+
+/* =====================
+   Footer
+===================== */
+footer {
+    text-align: center;
+    background-color: #333;
+    color: white;
+    padding: 10px 0;
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
+body.dark-mode footer {
+    background-color: #222;
+}
+
+footer p {
+    font-size: 1em;
+    margin-bottom: 0;
+}
+
+/* =====================
+   Responsive
+===================== */
+@media (max-width: 768px) {
+    header nav ul {
+        flex-direction: column;
+    }
+    header nav ul li {
+        margin: 10px 0;
+    }
+    .card-title {
+        font-size: 1rem;
+    }
+    .team-image, .image, .intro-image {
+        width: 100%;
+    }
+    #imageCarousel {
+        max-width: 90%;
+    }
+}

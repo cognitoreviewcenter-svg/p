@@ -1,0 +1,65 @@
+/* Full-screen loading screen */
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh; /* Full viewport height */
+    background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white background */
+    display: flex;
+    justify-content: center; /* Horizontally center the content */
+    align-items: center; /* Vertically center the content */
+    z-index: 9999; /* Ensure it's on top of everything else */
+}
+
+/* Center the logo and make it larger */
+.loading-content {
+    text-align: center; /* Center text or image inside this container */
+}
+
+.logo {
+    width: 400px; /* Increase the width for a larger logo */
+    height: auto; /* Maintain aspect ratio */
+}
+
+/* Center the logo and make it larger */
+.loading-content {
+    text-align: center;
+}
+
+.logo {
+    width: 300px; /* Increase the width for a bigger logo */
+    height: auto; /* Maintain aspect ratio */
+    animation: logo-animation 1s ease-in-out infinite; /* Optional: Add animation to make it more dynamic */
+}
+
+/* Optional: Add animation to the logo */
+@keyframes logo-animation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); } /* Make the logo slightly grow */
+    100% { transform: scale(1); }
+}
+
+/* ===============================
+   MOBILE RESPONSIVENESS (LOADING)
+   =============================== */
+@media (max-width: 768px) {
+
+  .logo {
+    width: 200px;
+  }
+
+  @keyframes logo-animation {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+
+  .logo {
+    width: 160px;
+  }
+}
